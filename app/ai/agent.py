@@ -4,6 +4,7 @@ import re
 from pydantic_ai import Agent, ModelRetry, RunContext
 
 from app import db
+from app.ai.retry import model_retry
 from app.ai.schemas import AgentReply
 from app.config import settings
 
@@ -61,6 +62,13 @@ def check_reply(ctx: RunContext[None], output: AgentReply) -> AgentReply:
     return output
 
 
+@model_retry
 def write_reply(thread: str, section: str) -> AgentReply:
     prompt = f"Section picked by the classifier: {section}\n\n{thread}"
     return support_agent.run_sync(prompt).output
+
+
+@model_retry
+async def write_reply_async(thread: str, section: str) -> AgentReply:
+    prompt = f"Section picked by the classifier: {section}\n\n{thread}"
+    return (await support_agent.run(prompt)).output
