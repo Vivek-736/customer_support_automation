@@ -1,10 +1,20 @@
+export type EventResult = {
+  action?: string
+  section?: string
+  reply?: string
+  reason?: string
+  proposed_action?: string | null
+}
+
 export type SupportEvent = {
   id: number
   gmail_message_id: string
   status: string
   attempts: number
   error: string | null
+  result: EventResult | null
   created_at: string
+  processed_at: string | null
 }
 
 export type Ticket = {
