@@ -30,7 +30,7 @@ export function LoginPage({ onLogin }: { onLogin: () => void }) {
   }
 
   return (
-    <div className="relative flex min-h-svh items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/50 to-sky-50 p-6 dark:from-slate-950 dark:via-slate-900 dark:to-blue-950/30">
+    <div className="relative flex min-h-svh items-center justify-center bg-linear-to-br from-slate-50 via-blue-50/50 to-sky-50 p-6 dark:from-slate-950 dark:via-slate-900 dark:to-blue-950/30">
       <div className="absolute top-4 right-4">
         <ThemeToggle />
       </div>

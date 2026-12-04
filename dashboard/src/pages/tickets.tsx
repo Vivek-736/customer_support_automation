@@ -56,7 +56,7 @@ export function TicketsPage() {
         </span>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
         <Table>
           <TableHeader>
             <TableRow>

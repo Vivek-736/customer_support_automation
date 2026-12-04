@@ -73,7 +73,7 @@ export function EventsPage() {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
         <Table>
           <TableHeader>
             <TableRow>
