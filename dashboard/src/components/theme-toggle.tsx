@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { flushSync } from "react-dom"
 import { Moon, Sun } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -17,17 +18,32 @@ export function ThemeToggle() {
     localStorage.setItem(THEME_KEY, dark ? "dark" : "light")
   }, [dark])
 
+  function toggleTheme() {
+    const next = !dark
+    const apply = () => {
+      flushSync(() => setDark(next))
+      document.documentElement.classList.toggle("dark", next)
+    }
+
+    if (!document.startViewTransition) {
+      apply()
+      return
+    }
+
+    document.startViewTransition(apply)
+  }
+
   return (
     <Button
       type="button"
       variant="outline"
       size="sm"
-      onClick={() => setDark((prev) => !prev)}
+      className="h-8 w-8 px-0"
+      onClick={toggleTheme}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      title={dark ? "Light mode" : "Dark mode"}
+      title={dark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {dark ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-slate-600" />}
-      <span className="hidden sm:inline">{dark ? "Light" : "Dark"}</span>
+      {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </Button>
   )
 }
