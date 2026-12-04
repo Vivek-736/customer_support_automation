@@ -52,7 +52,7 @@ export function KnowledgeBasePage() {
         <nav className="flex flex-col gap-4">
           {sections.map((section) => (
             <div key={section}>
-              <p className="mb-1.5 px-2 text-xs font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="mb-1.5 px-2 text-xs font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">
                 {section}
               </p>
               <div className="flex flex-col gap-0.5">
@@ -64,8 +64,8 @@ export function KnowledgeBasePage() {
                       onClick={() => select(entry)}
                       className={`block w-full cursor-pointer rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors ${
                         entry.id === selectedId
-                          ? "bg-blue-600 font-medium text-white shadow-xs"
-                          : "text-slate-700 hover:bg-blue-50 hover:text-blue-700"
+                          ? "bg-blue-600 font-medium text-white shadow-xs dark:bg-blue-500"
+                          : "text-slate-700 hover:bg-blue-50 hover:text-blue-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-blue-400"
                       }`}
                     >
                       {entry.title}
@@ -80,13 +80,13 @@ export function KnowledgeBasePage() {
       {selectedEntry === null ? (
         <Card className="flex min-h-80 items-center justify-center border-dashed">
           <div className="flex flex-col items-center gap-2 p-6 text-center text-slate-400">
-            <BookOpen className="h-8 w-8 text-blue-300" />
+            <BookOpen className="h-8 w-8 text-blue-400" />
             <p className="text-sm">Select a knowledge base entry to view or edit it.</p>
           </div>
         </Card>
       ) : (
         <Card>
-          <CardHeader className="flex-row items-center justify-between border-b border-slate-100 pb-4">
+          <CardHeader className="flex-row items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
             <div className="flex items-center gap-2">
               <CardTitle className="text-base">Edit entry</CardTitle>
               <Badge variant="outline">{selectedEntry.section}</Badge>
@@ -122,7 +122,7 @@ export function KnowledgeBasePage() {
                 {saving ? "Saving..." : "Save changes"}
               </Button>
               {saved && (
-                <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-600">
+                <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-600 dark:text-emerald-400">
                   <Check className="h-4 w-4" />
                   Saved
                 </span>

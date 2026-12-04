@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Lock } from "lucide-react"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -29,11 +30,14 @@ export function LoginPage({ onLogin }: { onLogin: () => void }) {
   }
 
   return (
-    <div className="flex min-h-svh items-center justify-center bg-linear-to-br from-slate-50 via-blue-50/50 to-sky-50 p-6">
-      <Card className="w-full max-w-sm border-slate-200/90 shadow-md">
+    <div className="relative flex min-h-svh items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/50 to-sky-50 p-6 dark:from-slate-950 dark:via-slate-900 dark:to-blue-950/30">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
+      <Card className="w-full max-w-sm border-slate-200/90 shadow-md dark:border-slate-800">
         <CardHeader className="items-center text-center">
           <img src="/logo.svg" alt="Harbor & Pine Support" className="mb-2 h-12 w-12 rounded-xl shadow-xs" />
-          <CardTitle className="text-xl">Harbor &amp; Pine Support</CardTitle>
+          <CardTitle className="text-xl font-bold">Harbor &amp; Pine Support</CardTitle>
           <CardDescription>Sign in to manage events, tickets, and the knowledge base</CardDescription>
         </CardHeader>
         <CardContent>
@@ -62,7 +66,7 @@ export function LoginPage({ onLogin }: { onLogin: () => void }) {
               />
             </div>
             {error && (
-              <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+              <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-300">
                 {error}
               </p>
             )}
