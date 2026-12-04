@@ -24,7 +24,7 @@ export default function App() {
   return (
     <div className="min-h-svh bg-slate-50 dark:bg-slate-950">
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/90">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
           <div className="flex items-center gap-3">
             <img src="/logo.svg" alt="Harbor & Pine" className="h-9 w-9 rounded-lg shadow-xs" />
             <div>
@@ -44,7 +44,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl p-6">
+      <main className="mx-auto max-w-7xl p-6">
         <Tabs defaultValue="events">
           <TabsList>
             <TabsTrigger value="events">
