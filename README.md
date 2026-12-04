@@ -2,7 +2,7 @@
 
 # ✨ Harbor & Pine - AI Customer Support Automation
 
-### 🧠 Intelligent Gmail Triage, Knowledge-Base Grounded Replies & Human-in-the-Loop Escalation
+### 🧠 Intelligent Gmail Triage, Knowledge-Base Replies & Human-in-the-Loop Escalation
 
 <img 
     src="logo.svg" 
@@ -56,14 +56,14 @@ Automatically classify incoming support emails, ground answers in a live Supabas
 
 **📚 Tool-Grounded Agent**
 
-`gemini-3.5-flash` queries Supabase via `list_sections` and `get_section` tools and validates replies against brand and safety rules.
+`gemini-3.5-flash` queries Supabase via `list_sections` and `get_section` and validates replies against brand rules.
 </td>
 <td width="33%" align="center">
 <img src="https://img.icons8.com/fluency/96/shield.png" width="64" alt="Deterministic Guardrails" />
 
 **🛡️ Deterministic Guardrails**
 
-Python rules (`resolve_issue` & `decide`) prevent hallucinated promises, enforce valve-check steps, and compute `proposed_action`.
+Python rules (`resolve_issue`) prevent hallucinated promises, enforce valve-check steps, and compute `proposed_action`.
 </td>
 </tr>
 </table>
